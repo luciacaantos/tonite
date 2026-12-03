@@ -113,7 +113,7 @@
       border-radius: 50%; background: var(--rosa); color: #1b0b16; font-size: 13px;
     }
     .opcional { display: block; font-weight: 600; font-size: 13px; color: var(--suave); }
-    select, input[type="text"] {
+    select, input[type="text"], input[type="search"] {
       width: 100%; padding: 14px 16px;
       background: var(--tarjeta-2); color: var(--crema);
       border: 1px solid var(--borde); border-radius: 14px;
@@ -128,7 +128,18 @@
     select:disabled { opacity: .45; }
     select.vacio { color: var(--suave); }
     option, optgroup { background: var(--tarjeta); color: var(--crema); }
-    select:focus, input[type="text"]:focus { outline: 2px solid var(--oro); outline-offset: 1px; }
+    select:focus, input[type="text"]:focus, input[type="search"]:focus { outline: 2px solid var(--oro); outline-offset: 1px; }
+    input[type="search"] { -webkit-appearance: none; appearance: none; }
+    .buscador { margin-bottom: 10px; }
+    .resultados { margin-top: 8px; display: flex; flex-direction: column; gap: 6px; }
+    .resultado {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; width: 100%;
+      padding: 12px 14px; border-radius: 12px; border: 1px solid var(--borde);
+      background: var(--tarjeta); color: var(--crema); font: 700 15px 'Manrope', sans-serif; text-align: left; cursor: pointer;
+    }
+    .resultado small { flex: none; color: var(--suave); font-weight: 600; font-size: 12px; }
+    .resultado.otro-sitio { border-style: dashed; color: var(--oro); }
+    select.resaltado { outline: 2px solid var(--rosa); outline-offset: 1px; }
     input::placeholder { color: #6b7496; }
 
     .pills { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -263,6 +274,10 @@
       <form id="formulario" class="solo-voto" novalidate>
         <div class="campo">
           <label class="pregunta" for="sitio1"><span class="num">1</span><span class="pregunta-texto"><span data-t="q1">¿Dónde vas esta noche?</span><span class="opcional" data-t="q1hint">Puedes elegir hasta 2 sitios</span></span></label>
+          <div class="buscador">
+            <input id="buscar" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" data-t-ph="buscarPh" placeholder="🔍 Busca tu local: escribe unas letras" aria-label="Buscar local" aria-controls="resultados" />
+            <div class="resultados" id="resultados" hidden></div>
+          </div>
           <select id="sitio1" name="sitio1" class="vacio"></select>
           <select id="sitio2" name="sitio2" class="vacio" disabled aria-label="Segundo sitio"></select>
           <input class="campo-otro" id="otro" name="otro" type="text" maxlength="80" autocomplete="off" data-t-ph="otroPh" placeholder="¿Cuál? Escribe el nombre del sitio" hidden />
@@ -467,6 +482,7 @@
         q1: '¿Dónde vas esta noche?', q1hint: 'Puedes elegir hasta 2 sitios',
         q1ph: 'Elige un sitio…', q1ph2: 'Segundo sitio (opcional)', aunNo: 'Aún no lo sé', otro: 'Otro sitio',
         otroPh: '¿Cuál? Escribe el nombre del sitio',
+        buscarPh: '🔍 Busca tu local: escribe unas letras', buscarOtro: 'No está en la lista: añadir «{q}» como otro sitio',
         q2: '¿Qué te hace elegir sitio?', varias: 'Puedes marcar varias',
         ambiente: 'Ambiente', musica: 'Música', precio: 'Precio', amigos: 'Que vayan mis amigos', cercania: 'Cercanía',
         q3: '¿Cuántos años tienes?', edad27: '27 o más',
@@ -520,6 +536,7 @@
         q1: 'Where are you going tonight?', q1hint: 'You can pick up to 2 places',
         q1ph: 'Pick a place…', q1ph2: 'Second place (optional)', aunNo: 'I don’t know yet', otro: 'Somewhere else',
         otroPh: 'Which one? Type the name of the place',
+        buscarPh: '🔍 Search for a venue: type a few letters', buscarOtro: 'Not on the list: add “{q}” as another place',
         q2: 'What makes you choose a place?', varias: 'Pick as many as you like',
         ambiente: 'Atmosphere', musica: 'Music', precio: 'Price', amigos: 'My friends are going', cercania: 'Close by',
         q3: 'How old are you?', edad27: '27 or older',
@@ -653,7 +670,81 @@
       });
       actualizarSitios();
       pintarContador();
+      if (buscar && buscar.value) buscarLocales();
     }
+
+    // ---------- Buscador de locales ----------
+    var buscar = document.getElementById('buscar');
+    var resultados = document.getElementById('resultados');
+    function normalizar(texto) {
+      return String(texto).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+    }
+    // Otras formas en que la gente escribe algunos nombres.
+    var ALIAS = { "L'scandalo Pub": 'escandalo', 'Chupitería 69': 'chupi', 'Granada 10': 'granada diez' };
+    function zonaDe(local) {
+      for (var zona in LOCALES) if (LOCALES[zona].indexOf(local) !== -1) return idioma === 'en' && ZONAS_EN[zona] ? ZONAS_EN[zona] : zona;
+      return '';
+    }
+    function buscarLocales() {
+      var q = normalizar(buscar.value);
+      resultados.innerHTML = '';
+      if (!q) { resultados.hidden = true; return; }
+      var palabras = q.split(' ');
+      var todosLocales = Object.keys(LOCALES).reduce(function (lista, zona) { return lista.concat(LOCALES[zona]); }, []);
+      var qJunto = q.replace(/ /g, '');
+      var encontrados = todosLocales.filter(function (local) {
+        var n = normalizar(local) + ' ' + (ALIAS[local] || '');
+        return palabras.every(function (p) { return n.indexOf(p) !== -1; }) || n.replace(/ /g, '').indexOf(qJunto) !== -1;
+      }).sort(function (a, b) {
+        var pa = normalizar(a).indexOf(q) === 0 ? 0 : 1, pb = normalizar(b).indexOf(q) === 0 ? 0 : 1;
+        return pa - pb || a.localeCompare(b, 'es');
+      }).slice(0, 6);
+      encontrados.forEach(function (local) {
+        var boton = document.createElement('button');
+        boton.type = 'button';
+        boton.className = 'resultado';
+        boton.innerHTML = '<span></span><small></small>';
+        boton.firstChild.textContent = local;
+        boton.lastChild.textContent = zonaDe(local);
+        boton.addEventListener('click', function () { elegirLocal(local); });
+        resultados.appendChild(boton);
+      });
+      if (!encontrados.length) {
+        var otro = document.createElement('button');
+        otro.type = 'button';
+        otro.className = 'resultado otro-sitio';
+        otro.textContent = t('buscarOtro').replace('{q}', buscar.value.trim());
+        otro.addEventListener('click', function () { elegirLocal(OTRO, buscar.value.trim()); });
+        resultados.appendChild(otro);
+      }
+      resultados.hidden = false;
+    }
+    // Pone el local en el primer hueco libre (o cambia el segundo si ya hay dos).
+    function elegirLocal(local, textoOtro) {
+      var destino;
+      if (!sitio1.value || sitio1.value === AUN_NO) destino = sitio1;
+      else if (sitio1.value === local) destino = null;
+      else destino = sitio2;
+      if (destino) {
+        destino.value = local;
+        actualizarSitios();
+        if (local === OTRO && textoOtro) $('#otro').value = textoOtro;
+        destino.classList.add('resaltado');
+        setTimeout(function () { destino.classList.remove('resaltado'); }, 900);
+      }
+      buscar.value = '';
+      resultados.hidden = true;
+      resultados.innerHTML = '';
+      var error = $('[data-error="sitio"]');
+      if (error) error.textContent = '';
+    }
+    buscar.addEventListener('input', buscarLocales);
+    buscar.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter') return;
+      e.preventDefault();
+      var primero = resultados.querySelector('.resultado');
+      if (primero) primero.click();
+    });
 
     function actualizarSitios() {
       var primero = sitio1.value;
