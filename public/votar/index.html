@@ -443,13 +443,18 @@
       'Pedro Antonio': ['Chupitería 69', 'El Larguero', 'La Habana', "L'scandalo Pub", 'Las Marismas', 'Margot Bar',
         'PlaymobilClub', 'Pub Babel', 'Pub Imperial', 'Pub Legend', 'Pub Lokura Latina', 'Pub Namek', 'Pub Nocta',
         'Pub Rubik', 'Pub Wall Street', 'Soho', 'Sonora Desert Saloon'],
-      'Elvira y Plaza Nueva': ['Eshavira', 'Garrison Drinks & Music', 'Miniclub', 'Pata Palo',
+      'Elvira y Plaza Nueva': ['Eshavira', 'Garrison Drinks & Music', 'Gran Taberna', 'Miniclub', 'Pata Palo',
         'Pub Kocran (antes El Son)', 'Pub La Flaca'],
       'Centro y Ganivet': ['Hannigan & Sons', 'Kinsasa', 'La Tertulia', 'Pub Ganivet 13', 'Pub La Estrella'],
       'Discotecas y salas': ['BoogaClub', 'Boom Boom Room', 'El Camborio', 'Granada 10', 'Industrial Copera', 'Mae West',
-        'Planta Baja', 'Sala Aliatar', 'Sala Príncipe', 'Sala Vogue', 'Twoo Club (antes Campus)']
+        'Planta Baja', 'Sala Aliatar', 'Sala Príncipe', 'Sala Vogue', 'Twoo Club (antes Campus)'],
+      'Otros bares y tabernas': ['Bamboleo', 'El Botijo', 'Taberna Chica']
     };
-    var ZONAS_EN = { 'Elvira y Plaza Nueva': 'Elvira & Plaza Nueva', 'Centro y Ganivet': 'Centre & Ganivet', 'Discotecas y salas': 'Clubs & music venues' };
+    var ZONAS_EN = { 'Elvira y Plaza Nueva': 'Elvira & Plaza Nueva', 'Centro y Ganivet': 'Centre & Ganivet', 'Discotecas y salas': 'Clubs & music venues', 'Otros bares y tabernas': 'Other bars & taverns' };
+    // Locales añadidos el 3 de diciembre. Si el script de Google aún es la versión anterior (no devuelve «total»),
+    // no los conoce y descartaría el voto: en ese caso se envían como «Otro sitio» con su nombre.
+    var NUEVOS = ['Bamboleo', 'El Botijo', 'Gran Taberna', 'Taberna Chica'];
+    var apiConTotal = false;
 
     var TEXTOS = {
       es: {
@@ -729,6 +734,13 @@
         $('[data-error="' + errores[0][0] + '"]').parentNode.scrollIntoView({ block: 'center' });
         return;
       }
+      if (!apiConTotal) {
+        var nuevos = datos.sitios.filter(function (s) { return NUEVOS.indexOf(s) !== -1; });
+        if (nuevos.length) {
+          datos.sitios = datos.sitios.map(function (s) { return NUEVOS.indexOf(s) !== -1 ? OTRO : s; });
+          datos.otro = [datos.otro].concat(nuevos).filter(Boolean).join(' / ');
+        }
+      }
 
       enviando = true;
       botonVotar.disabled = true;
@@ -796,7 +808,7 @@
       if (!el.hidden) el.innerHTML = t('contador').replace('{n}', '<strong>' + totalVotos + '</strong>');
     }
     function apuntarTotal(datos) {
-      if (datos && typeof datos.total === 'number') { totalVotos = datos.total; pintarContador(); }
+      if (datos && typeof datos.total === 'number') { apiConTotal = true; totalVotos = datos.total; pintarContador(); }
     }
     function cargarContador() {
       if (!API) return;

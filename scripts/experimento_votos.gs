@@ -17,11 +17,12 @@ var LOCALES = {
   'Pedro Antonio': ['Chupitería 69', 'El Larguero', 'La Habana', "L'scandalo Pub", 'Las Marismas', 'Margot Bar',
     'PlaymobilClub', 'Pub Babel', 'Pub Imperial', 'Pub Legend', 'Pub Lokura Latina', 'Pub Namek', 'Pub Nocta',
     'Pub Rubik', 'Pub Wall Street', 'Soho', 'Sonora Desert Saloon'],
-  'Elvira y Plaza Nueva': ['Eshavira', 'Garrison Drinks & Music', 'Miniclub', 'Pata Palo',
+  'Elvira y Plaza Nueva': ['Eshavira', 'Garrison Drinks & Music', 'Gran Taberna', 'Miniclub', 'Pata Palo',
     'Pub Kocran (antes El Son)', 'Pub La Flaca'],
   'Centro y Ganivet': ['Hannigan & Sons', 'Kinsasa', 'La Tertulia', 'Pub Ganivet 13', 'Pub La Estrella'],
   'Discotecas y salas': ['BoogaClub', 'Boom Boom Room', 'El Camborio', 'Granada 10', 'Industrial Copera', 'Mae West',
-    'Planta Baja', 'Sala Aliatar', 'Sala Príncipe', 'Sala Vogue', 'Twoo Club (antes Campus)']
+    'Planta Baja', 'Sala Aliatar', 'Sala Príncipe', 'Sala Vogue', 'Twoo Club (antes Campus)'],
+  'Otros bares y tabernas': ['Bamboleo', 'El Botijo', 'Taberna Chica']
 };
 var AUN_NO = 'Aún no lo sé';
 var OTRO = 'Otro sitio';
