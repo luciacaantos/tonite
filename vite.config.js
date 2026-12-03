@@ -29,6 +29,8 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,svg}', 'icon-*.png', 'apple-touch-icon.png'],
         // La landing del experimento (/votar/) es una página aparte: no se sirve la app en su lugar.
         navigateFallbackDenylist: [/^\/votar/],
+        // Y tampoco se guarda en caché: así quien abrió la app antes ve siempre la última versión de la votación.
+        globIgnores: ['votar/**'],
         runtimeCaching: [
           { urlPattern: /^https:\/\/fonts\.(googleapis|gstatic)\.com\/.*/, handler: 'CacheFirst', options: { cacheName: 'fuentes', expiration: { maxEntries: 20 } } },
         ],
