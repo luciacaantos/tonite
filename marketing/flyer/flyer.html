@@ -35,7 +35,7 @@
   .sub b { color: var(--crema); }
 
   .premio {
-    margin-top: 4mm; width: 100%;
+    margin-top: 3.4mm; width: 100%;
     border: 0.5mm solid var(--oro); border-radius: 4mm;
     background: rgba(226, 177, 91, 0.10);
     padding: 2.6mm 3mm 2.8mm; text-align: center;
@@ -48,7 +48,7 @@
 
   .abajo { margin-top: 4mm; width: 100%; display: flex; gap: 4mm; align-items: center; }
   .qr {
-    flex: none; width: 37mm; height: 37mm; background: #fff; border-radius: 3mm;
+    flex: none; width: 34mm; height: 34mm; background: #fff; border-radius: 3mm;
     padding: 3mm; box-shadow: 0 0 0 0.6mm var(--rosa);
   }
   .qr svg { display: block; width: 100%; height: 100%; }
@@ -64,11 +64,19 @@
 
   .url { margin-top: 2.6mm; font-size: 7.2pt; color: var(--suave); text-align: center; letter-spacing: 0.2pt; }
   .url b { color: var(--crema); font-weight: 700; }
-  .pie {
-    margin-top: auto; width: 100%; border-top: 0.3mm solid var(--borde); padding-top: 2mm;
-    display: flex; justify-content: space-between; font-size: 6.6pt; color: var(--suave);
+  .redes { margin-top: auto; padding-top: 3.2mm; display: flex; gap: 2mm; align-items: center; }
+  .redes .ico {
+    flex: none; width: 7mm; height: 7mm; border-radius: 2mm; background: var(--rosa); color: var(--noche);
+    display: flex; align-items: center; justify-content: center;
   }
-  .pie b { color: var(--oro); }
+  .redes .ico svg { width: 4.6mm; height: 4.6mm; }
+  .redes p { margin-left: 1mm; font-size: 7.6pt; line-height: 1.25; color: var(--suave); }
+  .redes b { color: var(--crema); }
+  .redes .usuario { font-weight: 800; font-size: 9.4pt; color: var(--oro); }
+  .pie {
+    margin-top: 2.6mm; width: 100%; border-top: 0.3mm solid var(--borde); padding-top: 1.8mm;
+    text-align: center; font-size: 6.6pt; color: var(--suave);
+  }
 
   /* Hoja A4 con 4 flyers y marcas de corte */
   .hoja { position: relative; width: 210mm; height: 297mm; display: grid; grid-template-columns: 105mm 105mm; grid-template-rows: 148mm 148mm; align-content: center; }
@@ -110,7 +118,13 @@
     </div>
     <p class="url"><b>tonite-theta.vercel.app/votar</b></p>
 
-    <div class="pie"><span>Solo mayores de 18 · bebe con cabeza</span><b>@tonite_granada</b></div>
+    <div class="redes">
+      <span class="ico" title="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg></span>
+      <span class="ico" title="TikTok"><svg viewBox="0 0 24 24"><path d="M14 3v11.2a3.6 3.6 0 1 1-3.6-3.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M14 3c.4 2.6 2.2 4.4 5 4.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+      <p>Síguenos en <b>Instagram</b> y <b>TikTok</b><br><span class="usuario">@tonite_granada</span></p>
+    </div>
+
+    <div class="pie">Solo mayores de 18 · bebe con cabeza</div>
   </div>
 </template>
 <div id="raiz"></div>
