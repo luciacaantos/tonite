@@ -107,6 +107,7 @@ export default function Ficha({ id, cerrar }) {
           <h2>{l.nombre}</h2>
           <p className="sub">{mayus(l.tipo)} · {l.zona} · <Precio n={l.precio} /> · {ICONO_ESTILO[l.estilo]} {mayus(l.estilo)}</p>
           {l.adherido && <span className="adherido"><i className="rombo-oro" /> Local adherido · ofertas TONITE</span>}
+          {l.adherido && <span className="adherido punto-violeta"><i className="rombo-violeta" /> Punto Violeta · pide ayuda en la barra</span>}
         </div>
         <button className="btn-icono" onClick={cerrar} aria-label="Cerrar"><Icono n="cerrar" /></button>
       </div>

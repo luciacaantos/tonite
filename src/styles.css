@@ -614,3 +614,28 @@ body, .cuestionario {
 .ticket-tipo { color: #b3196b; }
 .chip.chip-on { background: var(--acento); border-color: var(--acento); color: #1b0b16; }
 .chip.chip-on[style*='--c'] { background: var(--c); border-color: var(--c); }
+
+/* ---------- Ayuda (112, 016, ubicación y Puntos Violeta) ---------- */
+:root { --violeta: #b57bff; }
+.topbar-der { display: flex; align-items: center; gap: 8px; }
+.pill-ayuda {
+  display: flex; align-items: center; gap: 5px;
+  background: #b57bff1f; color: var(--violeta); border: 1px solid #b57bff66;
+  padding: 6px 10px; border-radius: 99px; font-size: 12px; font-weight: 800;
+}
+.ayuda h2 { display: flex; align-items: center; gap: 8px; }
+.ayuda-112 { background: #e5484d; color: #fff; margin: 14px 0 10px; text-decoration: none; }
+.ayuda-fila {
+  width: 100%; display: flex; align-items: center; gap: 14px; text-align: left;
+  padding: 14px 16px; margin-bottom: 10px; border-radius: 16px;
+  background: var(--tarjeta-2, #18213d); border: 1px solid var(--borde); color: inherit; text-decoration: none;
+}
+.ayuda-fila > strong { min-width: 44px; font-size: 22px; font-weight: 900; color: var(--violeta); display: flex; justify-content: center; }
+.ayuda-fila > span { flex: 1; display: flex; flex-direction: column; font-weight: 700; }
+.ayuda-fila small { font-weight: 500; color: var(--suave); font-size: 13px; margin-top: 2px; }
+.ayuda-fila > svg { color: var(--suave); flex: none; }
+.ayuda-local { padding: 12px 16px; }
+.ayuda-violeta-tit { display: flex; align-items: center; gap: 8px; color: var(--violeta); }
+.rombo-violeta { display: inline-block; width: 9px; height: 9px; background: var(--violeta); transform: rotate(45deg); flex: none; }
+.adherido.punto-violeta { color: var(--violeta); background: #b57bff1a; margin-top: 4px; }
+.ayuda-demo { font-size: 11px; font-weight: 800; letter-spacing: .08em; color: var(--demo); margin-top: 6px; }

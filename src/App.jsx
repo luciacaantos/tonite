@@ -12,8 +12,9 @@ import Ofertas from './components/Ofertas.jsx';
 import Puntos from './components/Puntos.jsx';
 import Perfil from './components/Perfil.jsx';
 import BottomNav from './components/BottomNav.jsx';
-import { Logo } from './components/ui.jsx';
+import { Logo, Icono } from './components/ui.jsx';
 import Cuestionario from './components/Cuestionario.jsx';
+import Ayuda from './components/Ayuda.jsx';
 
 function leerRuta() {
   const h = location.hash.replace(/^#\/?/, '');
@@ -26,6 +27,7 @@ export default function App() {
   const [, setTick] = useState(0);
   const [ruta, setRuta] = useState(leerRuta);
   const [localAbierto, setLocalAbierto] = useState(null);
+  const [ayuda, setAyuda] = useState(false);
 
   // Refresca la hora cada 20 s.
   useEffect(() => {
@@ -55,11 +57,16 @@ export default function App() {
       <div className="app">
         <header className="topbar">
           <Logo />
-          {s.demo.activo && (
-            <button className="pill-demo" onClick={() => ir('perfil')} title="Modo demo activo">
-              <span className="dot-live" /> DEMO · {DIAS_LARGO[diaDeNoche(now)]} {hhmm(now)}
+          <div className="topbar-der">
+            {s.demo.activo && (
+              <button className="pill-demo" onClick={() => ir('perfil')} title="Modo demo activo">
+                <span className="dot-live" /> DEMO · {DIAS_LARGO[diaDeNoche(now)]} {hhmm(now)}
+              </button>
+            )}
+            <button className="pill-ayuda" onClick={() => setAyuda(true)} aria-label="Ayuda y emergencias">
+              <Icono n="escudo" size={16} /> Ayuda
             </button>
-          )}
+          </div>
         </header>
         <main className={`contenido tab-${ruta.tab}`}>
           {ruta.tab === 'mapa' && <MapView seleccionado={localAbierto} />}
@@ -70,6 +77,7 @@ export default function App() {
         </main>
         <BottomNav actual={ruta.tab} ir={ir} />
         {localAbierto && <Ficha id={localAbierto} cerrar={() => setLocalAbierto(null)} />}
+        {ayuda && <Ayuda cerrar={() => setAyuda(false)} />}
       </div>
     </Ctx.Provider>
   );
